@@ -91,8 +91,25 @@ jobs:
       - name: Install SQLite Runtime for Tests & Run Analysis/Tests
         run: |
           sudo apt-get update && sudo apt-get install -y libsqlite3-dev
-          flutter analyze --no-fatal-infos
-          flutter test
+          set +e
+          flutter analyze --no-fatal-infos 2>&1 | tee analyze.log
+          ANALYZE_CODE=${PIPESTATUS[0]}
+          flutter test 2>&1 | tee test.log
+          TEST_CODE=${PIPESTATUS[0]}
+          set -e
+          {
+            echo "### Flutter Analyze"
+            echo '```'
+            cat analyze.log
+            echo '```'
+            echo "### Flutter Test"
+            echo '```'
+            cat test.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ANALYZE_CODE" -ne 0 ] || [ "$TEST_CODE" -ne 0 ]; then
+            exit 1
+          fi
 
       - name: Build Universal Hardened Release APK (Obfuscated + R8)
         run: |

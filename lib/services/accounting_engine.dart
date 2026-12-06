@@ -282,10 +282,8 @@ class AccountingEngine {
 
   Future<void> deleteParty(int id) async {
     final db = await _db;
-    final invCount = sqflite.Sqflite.firstIntValue(
-          await db.rawQuery('SELECT COUNT(*) FROM invoices WHERE party_id = ?', [id]),
-        ) ??
-        0;
+    final rows = await db.rawQuery('SELECT COUNT(*) AS cnt FROM invoices WHERE party_id = ?', [id]);
+    final invCount = (rows.first['cnt'] as int?) ?? 0;
     if (invCount > 0) {
       throw Exception('لا يمكن حذف جهة مرتبطة بفواتير حالية');
     }
