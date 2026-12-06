@@ -380,7 +380,7 @@ class BackupExportService {
             i.minStock,
           ]),
     ];
-    final csvData = const ListToCsvConverter().convert(rows);
+    final csvData = ListToCsvConverter().convert(rows);
     final bomBytes = [0xEF, 0xBB, 0xBF, ...utf8.encode(csvData)];
     final fileName = 'almuhasib_items_${DateTime.now().millisecondsSinceEpoch}.csv';
 

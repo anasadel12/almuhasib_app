@@ -316,7 +316,9 @@ class _InvoiceFormScreenState extends State<InvoiceFormScreen> {
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<String>(
-                          value: _currencyCode,
+                          value: provider.currencies.any((c) => c.code == _currencyCode)
+                              ? _currencyCode
+                              : null,
                           decoration: const InputDecoration(labelText: 'العملة'),
                           items: provider.currencies
                               .map((c) => DropdownMenuItem(

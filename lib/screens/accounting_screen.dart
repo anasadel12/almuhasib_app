@@ -52,6 +52,12 @@ class _AccountingScreenState extends State<AccountingScreen> with SingleTickerPr
   }
 
   Future<void> showNewVoucherDialog(AppProvider provider, [String initialType = 'receipt']) async {
+    if (provider.accounts.isEmpty || provider.cashAndBankAccounts.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('جاري تحميل الحسابات، يرجى المحاولة بعد لحظة')),
+      );
+      return;
+    }
     String type = initialType;
     int? partyId;
     int cashAccId = provider.cashAndBankAccounts.first.id!;

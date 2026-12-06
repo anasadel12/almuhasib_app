@@ -503,7 +503,9 @@ class _SettingsBackupScreenState extends State<SettingsBackupScreen> {
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<String>(
-                          value: _defaultCurrency,
+                          value: provider.currencies.any((c) => c.code == _defaultCurrency)
+                              ? _defaultCurrency
+                              : null,
                           decoration: const InputDecoration(labelText: 'العملة الأساسية'),
                           items: provider.currencies
                               .map((c) => DropdownMenuItem(

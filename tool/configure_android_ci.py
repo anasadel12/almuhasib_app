@@ -133,6 +133,7 @@ android {"""
 
     text = re.sub(r'namespace\s*=\s*"[^"]+"', f'namespace = "{app_id}"', text)
     text = re.sub(r'applicationId\s*=\s*"[^"]+"', f'applicationId = "{app_id}"', text)
+    text = re.sub(r'compileSdk\s*=\s*[^\r\n]+', 'compileSdk = 35', text)
     text = re.sub(r'minSdk\s*=\s*[^\r\n]+', 'minSdk = 23', text)
 
     # Add signingConfigs + hardened release buildType
@@ -182,6 +183,7 @@ android {"""
 
     text = re.sub(r'namespace\s+["\'][^"\']+["\']', f'namespace "{app_id}"', text)
     text = re.sub(r'applicationId\s+["\'][^"\']+["\']', f'applicationId "{app_id}"', text)
+    text = re.sub(r'compileSdk(?:Version)?\s*=?\s*[^\r\n]+', 'compileSdkVersion 35', text)
     text = re.sub(r'minSdk(?:Version)?\s*=?\s*[^\r\n]+', 'minSdkVersion 23', text)
 
     signing_block = """    signingConfigs {
